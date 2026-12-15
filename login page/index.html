@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Access Portal | StudySpace</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Background atmosphere -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grid-background"></div>
+
+    <!-- MAIN LANDING SCREEN -->
+    <main class="landing-screen" id="landingScreen">
+
+        <nav class="navbar">
+            <a href="../homepage/index.html" class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="terminal"></i>
+                </div>
+
+                <span>STUDY<span class="brand-highlight">SPACE</span></span>
+            </a>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM OPERATIONAL
+            </div>
+        </nav>
+
+        <section class="hero">
+
+            <div class="hero-label">
+                <span></span>
+                YOUR CAMPUS. YOUR NETWORK.
+            </div>
+
+            <h1>
+                Access beyond<br>
+                the <span>classroom.</span>
+            </h1>
+
+            <p class="hero-description">
+                Your academic world, communities and campus
+                resources. One private digital space.
+            </p>
+
+            <button class="start-button" id="startButton">
+                <span>INITIALIZE ACCESS</span>
+                <i data-lucide="arrow-up-right"></i>
+            </button>
+
+            <div class="hero-footer">
+                <span>SECURE CAMPUS ENVIRONMENT</span>
+                <span>EST. 2026</span>
+            </div>
+
+        </section>
+
+        <div class="landing-decoration">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core">
+                <i data-lucide="network"></i>
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- BLACK ACCESS PORTAL -->
+    <section class="portal" id="portal">
+
+        <div class="portal-topbar">
+            <a href="../homepage/index.html" class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="terminal"></i>
+                </div>
+
+                <span>STUDY<span class="brand-highlight">SPACE</span></span>
+            </a>
+
+            <div class="portal-status">
+                <span class="status-dot"></span>
+                ACCESS GATEWAY
+            </div>
+        </div>
+
+
+        <!-- ROLE SELECTION SCREEN -->
+        <div class="role-screen" id="roleScreen">
+
+            <div class="screen-heading">
+                <p class="eyebrow">IDENTITY PROTOCOL / 01</p>
+
+                <h2>Identify yourself<span>.</span></h2>
+
+                <p>Select your access category to continue.</p>
+            </div>
+
+            <div class="role-options">
+
+                <!-- Student role -->
+                <button class="role-card student-card" data-role="student">
+
+                    <div class="role-card-top">
+                        <span>01 / LEARNER</span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </div>
+
+                    <div class="role-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+
+                    <h3>Student</h3>
+
+                    <p>
+                        Access your subjects, notes,
+                        assignments and campus communities.
+                    </p>
+
+                    <span class="role-action">ENTER AS STUDENT →</span>
+
+                </button>
+
+
+                <!-- Teacher role -->
+                <button class="role-card teacher-card" data-role="teacher">
+
+                    <div class="role-card-top">
+                        <span>02 / FACULTY</span>
+                        <i data-lucide="arrow-up-right"></i>
+                    </div>
+
+                    <div class="role-icon">
+                        <i data-lucide="scan-face"></i>
+                    </div>
+
+                    <h3>Teacher</h3>
+
+                    <p>
+                        Access your classes, learning materials
+                        and academic workspace.
+                    </p>
+
+                    <span class="role-action">ENTER AS TEACHER →</span>
+
+                </button>
+
+            </div>
+
+            <p class="screen-footnote">
+                <i data-lucide="shield-check"></i>
+                PRIVATE CAMPUS ACCESS · AUTHORIZED USERS ONLY
+            </p>
+
+        </div>
+
+
+        <!-- LOGIN FORM SCREEN -->
+        <div class="auth-screen" id="authScreen">
+
+            <button class="back-button" id="backButton">
+                <i data-lucide="arrow-left"></i>
+                BACK TO ROLES
+            </button>
+
+            <div class="auth-container">
+
+                <div class="auth-heading">
+
+                    <p class="eyebrow">IDENTITY PROTOCOL / 02</p>
+
+                    <div class="auth-role-icon" id="authRoleIcon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+
+                    <h2 id="authTitle">Welcome, Student.</h2>
+
+                    <p id="authDescription">
+                        Verify your credentials to enter your campus.
+                    </p>
+
+                </div>
+
+
+                <!-- Login form -->
+                <form id="loginForm">
+
+                    <!-- CRN or Teacher ID -->
+                    <div class="form-group">
+
+                        <label for="identityInput" id="identityLabel">
+                            CAMPUS REGISTRATION NUMBER
+                        </label>
+
+                        <div class="input-wrapper">
+                            <i data-lucide="fingerprint"></i>
+
+                            <input
+                                type="text"
+                                id="identityInput"
+                                placeholder="Enter your CRN"
+                                autocomplete="username"
+                                required
+                            />
+
+                            <span class="input-indicator"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Class code -->
+                    <div class="form-group">
+
+                        <label for="classCode">
+                            CLASS ACCESS CODE
+                        </label>
+
+                        <div class="input-wrapper">
+                            <i data-lucide="binary"></i>
+
+                            <input
+                                type="text"
+                                id="classCode"
+                                placeholder="Enter your class code"
+                                autocomplete="off"
+                                required
+                            />
+
+                            <span class="input-indicator"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label for="password">
+                            PASSWORD
+                        </label>
+
+                        <div class="input-wrapper">
+                            <i data-lucide="lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Show password"
+                            >
+                                <i data-lucide="eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-extra">
+                        <span>
+                            <span class="status-dot"></span>
+                            CONNECTION ENCRYPTED
+                        </span>
+
+                        <a href="#" id="forgotPassword">FORGOT PASSWORD?</a>
+                    </div>
+
+
+                    <button type="submit" class="login-button">
+                        <span>AUTHENTICATE</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                    <p class="form-message" id="formMessage" aria-live="polite"></p>
+
+                </form>
+
+
+                <div class="auth-footer">
+                    <span>STUDYSPACE ACCESS TERMINAL</span>
+                    <span>V. 1.0.0</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

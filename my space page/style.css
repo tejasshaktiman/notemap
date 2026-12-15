@@ -1,0 +1,649 @@
+
+/* =========================================
+   MY STUDY SPACE
+   Main stylesheet
+========================================= */
+
+
+/* GLOBAL SETTINGS: Default spacing, colours and fonts used across the website */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0d1117;
+    --surface: #151b23;
+    --surface-hover: #1c2530;
+    --border: #26313e;
+
+    --text-primary: #edf2f7;
+    --text-secondary: #929eac;
+    --accent: #8ab4f8;
+    --success: #72d6a0;
+
+    --radius: 14px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* MAIN DASHBOARD: Controls the overall width and spacing of the page */
+
+.dashboard {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding: 35px 0;
+}
+
+
+/* HEADER: Controls the logo, website name and student profile */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    background: #1c2c40;
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+}
+
+.brand h2 {
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.brand p {
+    font-size: 10px;
+    color: var(--text-secondary);
+    letter-spacing: 1.5px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile span {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #283a50;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+
+/* WELCOME SECTION: Controls the greeting, heading and description */
+
+.welcome-section {
+    padding: 55px 0 45px;
+}
+
+.welcome-label {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 650;
+    letter-spacing: -1.2px;
+    margin-bottom: 8px;
+}
+
+.welcome-section > p:last-child {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* SECTION HEADINGS: Controls titles, descriptions and subject count */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.subject-count {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+
+/* UPDATE CARDS: Controls the four overview cards and their hover effects */
+
+.updates-section {
+    margin-bottom: 55px;
+}
+
+.updates-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.update-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transition: 0.2s ease;
+}
+
+.update-card:hover {
+    background: var(--surface-hover);
+    border-color: #41536a;
+    transform: translateY(-2px);
+}
+
+.update-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #202d3c;
+    color: var(--accent);
+    border-radius: 11px;
+}
+
+.update-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status {
+    color: var(--success);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+
+/* SUBJECTS GRID: Controls the layout and spacing of subject cards */
+
+.subjects-section {
+    margin-bottom: 55px;
+}
+/* =========================================
+   SUBJECT SEARCH BAR
+========================================= */
+
+.subject-search {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 14px 17px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    color: var(--text-secondary);
+
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+}
+
+/* Highlight the search bar when the user clicks it */
+.subject-search:focus-within {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+    box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.08);
+}
+
+.subject-search > i {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+/* Search input */
+.subject-search input {
+    flex: 1;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 13px;
+}
+
+.subject-search input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Small label on the right */
+.search-shortcut {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+}
+
+/* No matching subjects message */
+.no-results {
+    padding: 25px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+/* Make sure hidden cards and messages stay hidden */
+.subject-card[hidden],
+.no-results[hidden] {
+    display: none !important;
+}
+
+/* Mobile search adjustments */
+@media (max-width: 600px) {
+    .subject-search {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .subject-search input {
+        font-size: 12px;
+    }
+
+    .search-shortcut {
+        display: none;
+    }
+}
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+
+/* SUBJECT CARDS: Controls the expandable subject boxes and their headings */
+
+.subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.subject-card:hover {
+    border-color: #526b89;
+}
+
+.subject-card summary {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.subject-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.subject-number {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #202d3c;
+    color: var(--accent);
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.subject-info {
+    flex: 1;
+}
+
+.subject-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.subject-info p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.subject-card summary > i {
+    color: var(--text-secondary);
+    transition: transform 0.2s ease;
+}
+
+.subject-card[open] summary > i {
+    transform: rotate(90deg);
+}
+
+
+/* EXPANDED SUBJECT CONTENT: Controls the materials shown inside each subject */
+
+.subject-content {
+    padding: 0 20px 20px 78px;
+    border-top: 1px solid var(--border);
+    animation: appear 0.2s ease;
+}
+
+.subject-content h4 {
+    font-size: 12px;
+    color: var(--accent);
+    margin: 15px 0 8px;
+}
+
+.subject-content p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* EXPANSION ANIMATION: Controls how subject content appears */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* FOOTER: Controls the bottom tagline and its alignment */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 10px;
+    color: var(--text-secondary);
+    letter-spacing: 1.5px;
+}
+
+
+/* RESPONSIVE DESIGN: Adjusts the dashboard for tablets and mobile screens */
+
+@media (max-width: 850px) {
+    .updates-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        width: 90%;
+        padding: 22px 0;
+    }
+
+    .brand h2 {
+        font-size: 15px;
+    }
+
+    .brand p {
+        font-size: 8px;
+    }
+
+    .user-profile span {
+        display: none;
+    }
+
+    .welcome-section {
+        padding: 40px 0 32px;
+    }
+
+    .welcome-section h1 {
+        font-size: 28px;
+    }
+
+    .updates-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .update-card {
+        padding: 13px 10px;
+        gap: 9px;
+    }
+
+    .update-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .update-card h3 {
+        font-size: 11px;
+    }
+
+    .status {
+        font-size: 9px;
+    }
+
+    .subjects-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
+    }
+
+    .subject-card summary {
+        padding: 16px;
+    }
+
+    .subject-content {
+        padding-left: 74px;
+    }
+}
+/* =========================================
+   PREMIUM ANIMATIONS
+   Lightweight CSS-only effects
+========================================= */
+
+
+/* PAGE LOAD: Smoothly reveals the dashboard */
+
+.dashboard {
+    animation: pageEnter 0.65s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* BRAND ICON: Very subtle floating effect */
+
+.brand-icon {
+    animation: iconFloat 4s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+
+/* UPDATE CARDS: Staggered entrance */
+
+.update-card {
+    animation: cardEnter 0.5s ease both;
+}
+
+.update-card:nth-child(1) { animation-delay: 0.08s; }
+.update-card:nth-child(2) { animation-delay: 0.16s; }
+.update-card:nth-child(3) { animation-delay: 0.24s; }
+.update-card:nth-child(4) { animation-delay: 0.32s; }
+
+
+/* SUBJECT CARDS: Slightly delayed entrance */
+
+.subject-card {
+    animation: cardEnter 0.55s ease both;
+}
+
+.subject-card:nth-child(1) { animation-delay: 0.12s; }
+.subject-card:nth-child(2) { animation-delay: 0.20s; }
+.subject-card:nth-child(3) { animation-delay: 0.28s; }
+.subject-card:nth-child(4) { animation-delay: 0.36s; }
+.subject-card:nth-child(5) { animation-delay: 0.44s; }
+.subject-card:nth-child(6) { animation-delay: 0.52s; }
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* CARD HOVER: Smooth lift and subtle accent glow */
+
+.update-card,
+.subject-card {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.update-card:hover,
+.subject-card:hover {
+    transform: translateY(-4px);
+    border-color: #526b89;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+
+/* SUBJECT NUMBER: Gentle colour transition */
+
+.subject-number {
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.subject-card:hover .subject-number {
+    background: #2a4059;
+    color: #b8d4ff;
+    transform: scale(1.04);
+}
+
+
+/* SUBJECT EXPANSION: Smooth arrow transition */
+
+.subject-card summary > i {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.subject-card[open] summary > i {
+    transform: rotate(90deg);
+    color: var(--accent);
+}
+
+
+/* ACCESSIBILITY: Disable movement if the user prefers reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

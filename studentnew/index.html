@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0e14">
+    <title>My Study Space | Student</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body data-theme="dark" data-accent="blue" data-density="comfortable">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon"><i data-lucide="graduation-cap"></i></div>
+            <div>
+                <h2>StudySpace</h2>
+                <span>STUDENT PORTAL</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="subjects">
+                <i data-lucide="book-open"></i>
+                <span>My Subjects</span>
+            </button>
+
+            <button class="nav-item" data-page="resources">
+                <i data-lucide="library"></i>
+                <span>Resources</span>
+            </button>
+
+            <button class="nav-item" data-page="queries">
+                <i data-lucide="message-circle"></i>
+                <span>My Queries</span>
+                <span class="nav-count" id="queryNavCount">2</span>
+            </button>
+
+            <button class="nav-item" data-page="announcements">
+                <i data-lucide="megaphone"></i>
+                <span>Announcements</span>
+            </button>
+
+            <button class="nav-item" data-page="bookmarks">
+                <i data-lucide="bookmark"></i>
+                <span>Bookmarks</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-label">PERSONAL</div>
+
+            <button class="nav-item" data-page="settings">
+                <i data-lucide="settings"></i>
+                <span>Appearance & Settings</span>
+            </button>
+
+            <div class="sidebar-profile" id="sidebarProfile">
+                <div class="avatar" id="sidebarAvatar">T</div>
+                <div class="profile-info">
+                    <strong id="sidebarName">Tejas Pal</strong>
+                    <span>Student</span>
+                </div>
+                <button class="icon-button" id="profileMenuButton" aria-label="Profile menu">
+                    <i data-lucide="more-horizontal"></i>
+                </button>
+            </div>
+
+            <div class="profile-menu hidden" id="profileMenu">
+                <button id="editProfileButton"><i data-lucide="user-round"></i> Edit profile</button>
+                <button data-page="settings"><i data-lucide="palette"></i> Personalize</button>
+                <button id="supportButton"><i data-lucide="help-circle"></i> Support</button>
+                <button id="logoutButton" class="danger-text">
+                    <i data-lucide="log-out"></i> Logout
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN APP ================= -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i data-lucide="panel-left"></i>
+                </button>
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong id="breadcrumbTitle">Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="class-indicator">
+                    <span class="status-dot"></span>
+                    <span>C AI/ML 2630</span>
+                </div>
+
+                <button class="icon-button notification-button" id="notificationButton"
+                        aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="topbar-avatar" id="topbarAvatar">T</button>
+            </div>
+        </header>
+
+        <!-- ================= DASHBOARD PAGE ================= -->
+        <section class="page active" id="page-dashboard">
+
+            <div class="welcome-section">
+                <div>
+                    <p class="eyebrow" id="todayLabel">YOUR LEARNING SPACE</p>
+                    <h1 id="welcomeHeading">Welcome back, Tejas <span>✦</span></h1>
+                    <p class="muted">Here's what's happening in your classroom today.</p>
+                </div>
+                <button class="primary-button" data-go="resources">
+                    Explore resources <i data-lucide="arrow-up-right"></i>
+                </button>
+            </div>
+
+            <!-- DASHBOARD STATS -->
+            <div class="stats-grid widget" data-widget="stats">
+                <article class="stat-card">
+                    <div class="stat-icon blue-icon"><i data-lucide="book-open"></i></div>
+                    <div>
+                        <span>Available resources</span>
+                        <h2 id="resourceStat">24</h2>
+                        <small>Across your subjects</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple-icon"><i data-lucide="message-circle"></i></div>
+                    <div>
+                        <span>My queries</span>
+                        <h2 id="queryStat">3</h2>
+                        <small>Questions you've asked</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green-icon"><i data-lucide="bookmark"></i></div>
+                    <div>
+                        <span>Bookmarks</span>
+                        <h2 id="bookmarkStat">4</h2>
+                        <small>Saved for later</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange-icon"><i data-lucide="bell"></i></div>
+                    <div>
+                        <span>New updates</span>
+                        <h2 id="updateStat">2</h2>
+                        <small>From your teachers</small>
+                    </div>
+                </article>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <!-- RECENT RESOURCES -->
+                <section class="panel widget" data-widget="recent">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Continue learning</h2>
+                            <p class="muted">Pick up where you left off.</p>
+                        </div>
+                        <button class="text-button" data-go="resources">View all <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+                    <div id="recentResources" class="resource-list"></div>
+                </section>
+
+                <!-- ANNOUNCEMENTS -->
+                <section class="panel widget" data-widget="announcements">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Latest announcements</h2>
+                            <p class="muted">Updates from your teachers.</p>
+                        </div>
+                        <button class="icon-button small" data-go="announcements" aria-label="View announcements">
+                            <i data-lucide="arrow-up-right"></i>
+                        </button>
+                    </div>
+                    <div id="dashboardAnnouncements" class="announcement-list"></div>
+                </section>
+
+                <!-- SUBJECTS -->
+                <section class="panel widget" data-widget="subjects">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Your subjects</h2>
+                            <p class="muted">Your current semester.</p>
+                        </div>
+                        <button class="text-button" data-go="subjects">All subjects <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+                    <div class="subject-mini-grid" id="dashboardSubjects"></div>
+                </section>
+
+                <!-- QUERY ACTIVITY -->
+                <section class="panel widget" data-widget="queries">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Query activity</h2>
+                            <p class="muted">Follow your conversations.</p>
+                        </div>
+                        <button class="text-button" data-go="queries">View all <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+                    <div id="dashboardQueries" class="query-list"></div>
+                </section>
+
+            </div>
+        </section>
+
+        <!-- ================= SUBJECTS PAGE ================= -->
+        <section class="page" id="page-subjects">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">YOUR CLASSROOM</p>
+                    <h1>My subjects</h1>
+                    <p class="muted">Everything organized by subject.</p>
+                </div>
+            </div>
+            <div class="subject-grid" id="allSubjects"></div>
+        </section>
+
+        <!-- ================= RESOURCES PAGE ================= -->
+        <section class="page" id="page-resources">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">LEARNING LIBRARY</p>
+                    <h1>Resources</h1>
+                    <p class="muted">Explore materials shared by your teachers.</p>
+                </div>
+            </div>
+
+            <div class="resource-toolbar">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="resourceSearch" placeholder="Search notes, assignments, topics...">
+                </div>
+
+                <select id="resourceSubjectFilter" aria-label="Filter by subject">
+                    <option value="all">All subjects</option>
+                </select>
+
+                <select id="resourceCategoryFilter" aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                    <option value="Notes">Notes</option>
+                    <option value="Assignment">Assignments</option>
+                    <option value="Model Paper">Model Papers</option>
+                    <option value="PYQ">PYQs</option>
+                    <option value="Book">Books</option>
+                </select>
+            </div>
+
+            <div class="resource-results-heading">
+                <span id="resourceResultCount">All resources</span>
+                <span class="muted">Shared by your teachers</span>
+            </div>
+
+            <div class="resource-grid" id="allResources"></div>
+            <div class="empty-state hidden" id="resourceEmpty">
+                <i data-lucide="folder-search"></i>
+                <h3>No resources found</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+        </section>
+
+        <!-- ================= MY QUERIES PAGE ================= -->
+        <section class="page" id="page-queries">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">YOUR CONVERSATIONS</p>
+                    <h1>My queries</h1>
+                    <p class="muted">Track questions you've asked your teachers.</p>
+                </div>
+                <button class="primary-button" id="newQueryButton">
+                    <i data-lucide="plus"></i> Ask a question
+                </button>
+            </div>
+
+            <div class="query-summary">
+                <div class="query-summary-card">
+                    <span>Pending</span>
+                    <h2 id="pendingCount">2</h2>
+                </div>
+                <div class="query-summary-card">
+                    <span>Teacher replied</span>
+                    <h2 id="repliedCount">1</h2>
+                </div>
+                <div class="query-summary-card">
+                    <span>Resolved</span>
+                    <h2 id="resolvedCount">0</h2>
+                </div>
+            </div>
+
+            <div class="query-workspace">
+                <div class="query-inbox panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>All questions</h2>
+                            <p class="muted">Your question history.</p>
+                        </div>
+                    </div>
+
+                    <div class="query-filters">
+                        <select id="queryStatusFilter" aria-label="Filter queries">
+                            <option value="all">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="replied">Teacher replied</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div id="allQueries" class="query-list"></div>
+                </div>
+
+                <div class="query-detail panel" id="queryDetail">
+                    <div class="empty-conversation">
+                        <i data-lucide="messages-square"></i>
+                        <h3>Select a question</h3>
+                        <p>Choose a conversation to see its replies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ANNOUNCEMENTS PAGE ================= -->
+        <section class="page" id="page-announcements">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">CLASS UPDATES</p>
+                    <h1>Announcements</h1>
+                    <p class="muted">Important messages from your teachers.</p>
+                </div>
+            </div>
+            <div class="announcement-page-list" id="allAnnouncements"></div>
+        </section>
+
+        <!-- ================= BOOKMARKS PAGE ================= -->
+        <section class="page" id="page-bookmarks">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL LIBRARY</p>
+                    <h1>Bookmarks</h1>
+                    <p class="muted">Resources you've saved for later.</p>
+                </div>
+            </div>
+            <div class="resource-grid" id="bookmarkResources"></div>
+            <div class="empty-state hidden" id="bookmarkEmpty">
+                <i data-lucide="bookmark"></i>
+                <h3>No bookmarks yet</h3>
+                <p>Save a resource to find it here later.</p>
+                <button class="primary-button" data-go="resources">Explore resources</button>
+            </div>
+        </section>
+
+        <!-- ================= SETTINGS PAGE ================= -->
+        <section class="page" id="page-settings">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">MAKE IT YOURS</p>
+                    <h1>Personalize your space</h1>
+                    <p class="muted">Your workspace, your style. Changes are saved automatically.</p>
+                </div>
+                <button class="secondary-button" id="resetSettingsButton">
+                    <i data-lucide="rotate-ccw"></i> Reset appearance
+                </button>
+            </div>
+
+            <div class="settings-layout">
+
+                <div class="settings-content">
+
+                    <section class="settings-card">
+                        <div class="settings-title">
+                            <div>
+                                <h2>Appearance</h2>
+                                <p class="muted">Choose how StudySpace looks.</p>
+                            </div>
+                            <i data-lucide="monitor"></i>
+                        </div>
+
+                        <label class="field-label">Color mode</label>
+                        <div class="choice-grid" id="themeChoices">
+                            <button class="choice-card" data-theme-choice="dark">
+                                <span class="theme-preview dark-preview"></span>
+                                <strong>Dark</strong>
+                                <small>Easy on the eyes</small>
+                            </button>
+                            <button class="choice-card" data-theme-choice="light">
+                                <span class="theme-preview light-preview"></span>
+                                <strong>Light</strong>
+                                <small>Bright and clean</small>
+                            </button>
+                            <button class="choice-card" data-theme-choice="system">
+                                <span class="theme-preview system-preview"></span>
+                                <strong>System</strong>
+                                <small>Follow device setting</small>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="settings-card">
+                        <div class="settings-title">
+                            <div>
+                                <h2>Accent colour</h2>
+                                <p class="muted">Give your workspace a signature colour.</p>
+                            </div>
+                            <i data-lucide="palette"></i>
+                        </div>
+
+                        <div class="accent-grid" id="accentChoices">
+                            <button class="accent-choice" data-accent-choice="blue" style="--swatch:#8ab4f8" aria-label="Blue"></button>
+                            <button class="accent-choice" data-accent-choice="purple" style="--swatch:#b7a0ff" aria-label="Purple"></button>
+                            <button class="accent-choice" data-accent-choice="green" style="--swatch:#8bd9ae" aria-label="Green"></button>
+                            <button class="accent-choice" data-accent-choice="orange" style="--swatch:#ffb879" aria-label="Orange"></button>
+                            <button class="accent-choice" data-accent-choice="pink" style="--swatch:#f3a6d5" aria-label="Pink"></button>
+                            <button class="accent-choice" data-accent-choice="red" style="--swatch:#ff8585" aria-label="Red"></button>
+                        </div>
+
+                        <label class="field-label" for="customAccent">Custom accent colour</label>
+                        <div class="custom-color-row">
+                            <input type="color" id="customAccent" value="#8ab4f8">
+                            <span>Choose any colour you like.</span>
+                        </div>
+                    </section>
+
+                    <section class="settings-card">
+                        <div class="settings-title">
+                            <div>
+                                <h2>Background style</h2>
+                                <p class="muted">Choose a background for your workspace.</p>
+                            </div>
+                            <i data-lucide="image"></i>
+                        </div>
+
+                        <div class="background-grid" id="backgroundChoices">
+                            <button class="background-choice bg-default" data-background="default">
+                                <span></span><strong>Minimal</strong>
+                            </button>
+                            <button class="background-choice bg-glow" data-background="glow">
+                                <span></span><strong>Ambient glow</strong>
+                            </button>
+                            <button class="background-choice bg-grid" data-background="grid">
+                                <span></span><strong>Grid</strong>
+                            </button>
+                            <button class="background-choice bg-gradient" data-background="gradient">
+                                <span></span><strong>Gradient</strong>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="settings-card">
+                        <div class="settings-title">
+                            <div>
+                                <h2>Layout & density</h2>
+                                <p class="muted">Adjust the space and layout of your dashboard.</p>
+                            </div>
+                            <i data-lucide="panels-top-left"></i>
+                        </div>
+
+                        <label class="field-label">Interface density</label>
+                        <div class="segmented-control" id="densityChoices">
+                            <button data-density-choice="compact">Compact</button>
+                            <button data-density-choice="comfortable">Comfortable</button>
+                            <button data-density-choice="spacious">Spacious</button>
+                        </div>
+
+                        <label class="field-label">Dashboard columns</label>
+                        <div class="segmented-control" id="columnChoices">
+                            <button data-columns-choice="1">1 column</button>
+                            <button data-columns-choice="2">2 columns</button>
+                            <button data-columns-choice="3">3 columns</button>
+                        </div>
+
+                        <label class="toggle-row">
+                            <span>
+                                <strong>Sidebar labels</strong>
+                                <small>Show or hide sidebar text labels.</small>
+                            </span>
+                            <input type="checkbox" id="sidebarLabelsToggle" checked>
+                            <span class="toggle-switch"></span>
+                        </label>
+
+                        <label class="toggle-row">
+                            <span>
+                                <strong>Reduce animations</strong>
+                                <small>Use simpler transitions throughout the app.</small>
+                            </span>
+                            <input type="checkbox" id="reduceMotionToggle">
+                            <span class="toggle-switch"></span>
+                        </label>
+                    </section>
+
+                    <section class="settings-card">
+                        <div class="settings-title">
+                            <div>
+                                <h2>Dashboard widgets</h2>
+                                <p class="muted">Choose what appears on your home screen.</p>
+                            </div>
+                            <i data-lucide="layout-grid"></i>
+                        </div>
+
+                        <div class="widget-settings" id="widgetSettings">
+                            <label><input type="checkbox" data-widget-toggle="stats" checked> Statistics</label>
+                            <label><input type="checkbox" data-widget-toggle="recent" checked> Continue learning</label>
+                            <label><input type="checkbox" data-widget-toggle="announcements" checked> Announcements</label>
+                            <label><input type="checkbox" data-widget-toggle="subjects" checked> Subjects</label>
+                            <label><input type="checkbox" data-widget-toggle="queries" checked> Query activity</label>
+                        </div>
+                    </section>
+
+                </div>
+
+                <aside class="settings-preview panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Live preview</h2>
+                            <p class="muted">Your changes appear here.</p>
+                        </div>
+                        <span class="preview-dot"></span>
+                    </div>
+                    <div class="preview-window">
+                        <div class="preview-top"></div>
+                        <div class="preview-content">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-main">
+                                <div class="preview-line"></div>
+                                <div class="preview-line short"></div>
+                                <div class="preview-cards">
+                                    <span></span><span></span>
+                                </div>
+                                <div class="preview-block"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="muted preview-note">This is a small preview of your selected style.</p>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <span>StudySpace <span class="footer-separator">·</span> Your learning, organized.</span>
+            <span>Student workspace</span>
+        </footer>
+
+    </main>
+
+    <!-- ================= RESOURCE VIEWER MODAL ================= -->
+    <div class="modal-overlay hidden" id="resourceModal">
+        <div class="modal resource-modal">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">RESOURCE VIEWER</span>
+                    <h2 id="viewerTitle">Resource title</h2>
+                </div>
+                <button class="icon-button" data-close="resourceModal" aria-label="Close viewer">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="viewer-info" id="viewerInfo"></div>
+            <div class="viewer-placeholder">
+                <i data-lucide="file-text"></i>
+                <h3>Document preview</h3>
+                <p>The protected document viewer will be connected to the backend here.</p>
+                <small>Demo mode: no actual document is being loaded.</small>
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-button" id="viewerAskButton">
+                    <i data-lucide="message-circle"></i> Ask a question
+                </button>
+                <button class="primary-button" id="viewerBookmarkButton">
+                    <i data-lucide="bookmark"></i> Bookmark
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ASK QUESTION MODAL ================= -->
+    <div class="modal-overlay hidden" id="questionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">STUDENT DISCUSSION</span>
+                    <h2>Ask your teacher</h2>
+                    <p class="muted">Your question will be visible to the assigned teacher.</p>
+                </div>
+                <button class="icon-button" data-close="questionModal" aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <form id="questionForm">
+                <label class="field-label" for="questionSubject">Subject</label>
+                <select id="questionSubject" required></select>
+
+                <label class="field-label" for="questionResource">Related resource (optional)</label>
+                <select id="questionResource">
+                    <option value="">General subject question</option>
+                </select>
+
+                <label class="field-label" for="questionTitle">Question title</label>
+                <input id="questionTitle" type="text" maxlength="120"
+                       placeholder="What do you need help with?" required>
+
+                <label class="field-label" for="questionMessage">Explain your question</label>
+                <textarea id="questionMessage" rows="5" maxlength="3000"
+                          placeholder="Write your doubt here..." required></textarea>
+
+                <label class="field-label">Attach an image (optional)</label>
+                <label class="attachment-picker">
+                    <i data-lucide="image-plus"></i>
+                    <span id="attachmentLabel">Choose an image</span>
+                    <input type="file" id="questionImage" accept="image/png,image/jpeg,image/webp">
+                </label>
+                <div class="attachment-preview hidden" id="attachmentPreview"></div>
+
+                <p class="form-note">Only attach images relevant to your academic question. Do not upload private information.</p>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" data-close="questionModal">Cancel</button>
+                    <button type="submit" class="primary-button">
+                        Send question <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= PROFILE MODAL ================= -->
+    <div class="modal-overlay hidden" id="profileModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">YOUR ACCOUNT</span>
+                    <h2>Edit profile</h2>
+                </div>
+                <button class="icon-button" data-close="profileModal" aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <form id="profileForm">
+                <label class="field-label" for="profileNameInput">Display name</label>
+                <input id="profileNameInput" maxlength="60" required>
+
+                <label class="field-label" for="profilePhotoInput">Profile photo</label>
+                <input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp">
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" data-close="profileModal">Cancel</button>
+                    <button type="submit" class="primary-button">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= NOTIFICATIONS PANEL ================= -->
+    <div class="notification-panel hidden" id="notificationPanel">
+        <div class="panel-heading">
+            <div>
+                <h2>Notifications</h2>
+                <p class="muted">Your latest updates.</p>
+            </div>
+            <button class="icon-button small" id="closeNotifications" aria-label="Close notifications">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div id="notificationList"></div>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

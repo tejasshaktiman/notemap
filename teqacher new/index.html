@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f6f8">
+    <title>Faculty Workspace — StudySpace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body data-theme="light">
+
+<div class="app-shell">
+
+    <!-- Sidebar: collapses and slides off-screen -->
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#">
+            <span class="brand-mark"><i data-lucide="layers"></i></span>
+            <span class="brand-name">studyspace<span>.</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="documents">
+                <i data-lucide="folder-up"></i>
+                <span>Upload documents</span>
+            </button>
+
+            <button class="nav-item" data-page="discussions">
+                <i data-lucide="messages-square"></i>
+                <span>Discussions</span>
+                <span class="nav-count" id="discussion-count">2</span>
+            </button>
+
+            <button class="nav-item" data-page="announcements">
+                <i data-lucide="megaphone"></i>
+                <span>Announcements</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <i data-lucide="life-buoy"></i>
+                <div>
+                    <strong>Need help?</strong>
+                    <span>Visit support</span>
+                </div>
+                <button class="help-open" id="support-button" aria-label="Open support">
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-version">STUDYSPACE FACULTY · 1.0</div>
+        </div>
+    </aside>
+
+
+    <!-- Main workspace -->
+    <main class="main-area">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-button sidebar-toggle" id="sidebar-toggle"
+                        aria-label="Collapse sidebar">
+                    <i data-lucide="panel-left-close"></i>
+                </button>
+
+                <div class="page-heading">
+                    <span class="breadcrumb">Faculty workspace /</span>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="faculty-status"><span></span> Faculty portal</span>
+
+                <!-- Profile menu trigger -->
+                <div class="profile-area">
+                    <button class="profile-trigger" id="profile-trigger"
+                            aria-label="Open profile menu" aria-expanded="false">
+                        <img id="header-avatar" class="avatar-image" alt="Profile photo"
+                             hidden>
+                        <span id="header-avatar-fallback" class="avatar-fallback">T</span>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profile-menu">
+                        <div class="profile-menu-heading">
+                            <strong id="menu-teacher-name">Teacher</strong>
+                            <span id="menu-teacher-email">Faculty account</span>
+                        </div>
+
+                        <button class="profile-menu-item" data-action="profile">
+                            <i data-lucide="user-round"></i> Edit profile
+                        </button>
+
+                        <button class="profile-menu-item" data-action="theme">
+                            <i data-lucide="sun-moon"></i> Change theme
+                            <span class="menu-theme-label" id="menu-theme-label">Light</span>
+                        </button>
+
+                        <button class="profile-menu-item" data-action="support">
+                            <i data-lucide="life-buoy"></i> Support
+                        </button>
+
+                        <div class="menu-divider"></div>
+
+                        <button class="profile-menu-item logout-item" data-action="logout">
+                            <i data-lucide="log-out"></i> Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <div class="page-content">
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page-section active" id="page-dashboard">
+
+                <div class="welcome-row">
+                    <div>
+                        <span class="eyebrow">YOUR TEACHING OVERVIEW</span>
+                        <h2>Good day, <span id="welcome-name">Teacher</span>.</h2>
+                        <p>Here's what's happening across your classes.</p>
+                    </div>
+
+                    <button class="button button-primary" data-go="documents">
+                        <i data-lucide="plus"></i> Upload resource
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Managed classes</span>
+                            <i data-lucide="school"></i>
+                        </div>
+                        <strong id="stat-classes">3</strong>
+                        <small>Your assigned classes</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Resources uploaded</span>
+                            <i data-lucide="files"></i>
+                        </div>
+                        <strong id="stat-documents">12</strong>
+                        <small>Across all your classes</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending questions</span>
+                            <i data-lucide="message-circle-question"></i>
+                        </div>
+                        <strong id="stat-questions">2</strong>
+                        <small>Waiting for your response</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Announcements</span>
+                            <i data-lucide="megaphone"></i>
+                        </div>
+                        <strong id="stat-announcements">1</strong>
+                        <small>Published announcements</small>
+                    </article>
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <!-- Combined activity feed -->
+                    <div class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent activity</h3>
+                                <p>Updates from all your classes</p>
+                            </div>
+
+                            <select id="activity-filter" class="small-select"
+                                    aria-label="Filter activity">
+                                <option value="all">All activity</option>
+                                <option value="question">Questions</option>
+                                <option value="comment">Comments</option>
+                                <option value="upload">Uploads</option>
+                                <option value="announcement">Announcements</option>
+                            </select>
+                        </div>
+
+                        <div class="activity-list" id="activity-list"></div>
+                    </div>
+
+
+                    <!-- Quick access -->
+                    <div class="right-column">
+
+                        <div class="panel quick-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Quick actions</h3>
+                                    <p>Get things done faster</p>
+                                </div>
+                            </div>
+
+                            <button class="quick-action" data-go="documents">
+                                <span class="quick-icon"><i data-lucide="upload-cloud"></i></span>
+                                <span><strong>Upload a document</strong><small>Share learning material</small></span>
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+
+                            <button class="quick-action" data-go="discussions">
+                                <span class="quick-icon"><i data-lucide="messages-square"></i></span>
+                                <span><strong>Answer a question</strong><small>Respond to students</small></span>
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+
+                            <button class="quick-action" data-go="announcements">
+                                <span class="quick-icon"><i data-lucide="megaphone"></i></span>
+                                <span><strong>Post announcement</strong><small>Notify a class</small></span>
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                        </div>
+
+
+                        <div class="panel classes-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Your classes</h3>
+                                    <p>Class access overview</p>
+                                </div>
+                            </div>
+
+                            <div id="dashboard-classes"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- DOCUMENT UPLOAD PAGE -->
+            <section class="page-section" id="page-documents">
+
+                <div class="section-intro">
+                    <span class="eyebrow">RESOURCE MANAGEMENT</span>
+                    <h2>Upload documents</h2>
+                    <p>Choose a class, categorize your material and share it with students.</p>
+                </div>
+
+                <div class="form-layout">
+
+                    <div class="panel form-panel">
+
+                        <div class="form-step">
+                            <span class="step-number">01</span>
+                            <div>
+                                <h3>Choose destination class</h3>
+                                <p>Search by class code or select the class details.</p>
+                            </div>
+                        </div>
+
+                        <label class="field-label" for="class-code-search">CLASS CODE</label>
+
+                        <div class="search-input">
+                            <i data-lucide="search"></i>
+                            <input id="class-code-search" placeholder="Example: C AI/ML 2630">
+                            <button id="find-class-button" type="button">Find</button>
+                        </div>
+
+                        <div class="inline-feedback" id="class-search-feedback"></div>
+
+                        <div class="or-divider"><span>OR SELECT CLASS DETAILS</span></div>
+
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="course-select">COURSE</label>
+                                <select id="course-select">
+                                    <option value="">Select course</option>
+                                    <option>B.Tech</option>
+                                    <option>B.Sc</option>
+                                    <option>BBA</option>
+                                    <option>BCA</option>
+                                    <option>M.Tech</option>
+                                    <option>MCA</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="branch-select">BRANCH</label>
+                                <select id="branch-select">
+                                    <option value="">Select branch</option>
+                                    <option>CSE AI/ML</option>
+                                    <option>Computer Science</option>
+                                    <option>Mechanical</option>
+                                    <option>Electrical</option>
+                                    <option>Electronics</option>
+                                    <option>Civil</option>
+                                    <option>Information Technology</option>
+                                    <option>General</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="year-select">YEAR</label>
+                                <select id="year-select">
+                                    <option value="">Select year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="section-select">SECTION</label>
+                                <select id="section-select">
+                                    <option value="">Select section</option>
+                                    <option>A</option>
+                                    <option>B</option>
+                                    <option>C</option>
+                                    <option>D</option>
+                                    <option>E</option>
+                                    <option>F</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="button button-secondary full-button"
+                                type="button" id="select-class-button">
+                            Select this class
+                        </button>
+
+                        <div class="selected-destination" id="selected-destination">
+                            <i data-lucide="check-circle-2"></i>
+                            <div>
+                                <span>UPLOAD DESTINATION</span>
+                                <strong id="destination-name">No class selected</strong>
+                                <small id="destination-code">Choose a class above</small>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="form-step">
+                            <span class="step-number">02</span>
+                            <div>
+                                <h3>Choose document category</h3>
+                                <p>Select an existing category or create your own.</p>
+                            </div>
+                        </div>
+
+                        <div class="category-grid" id="category-grid">
+                            <button class="category-card selected" data-category="Notes">
+                                <i data-lucide="notebook-pen"></i><span>Notes</span>
+                            </button>
+                            <button class="category-card" data-category="Assignment">
+                                <i data-lucide="clipboard-list"></i><span>Assignment</span>
+                            </button>
+                            <button class="category-card" data-category="Model Paper">
+                                <i data-lucide="file-check"></i><span>Model paper</span>
+                            </button>
+                            <button class="category-card" data-category="PYQ">
+                                <i data-lucide="history"></i><span>PYQ</span>
+                            </button>
+                            <button class="category-card add-category" id="add-category-button">
+                                <i data-lucide="plus"></i><span>Add new</span>
+                            </button>
+                        </div>
+
+                        <div class="custom-category-row" id="custom-category-row">
+                            <input id="custom-category-input" placeholder="Example: Books" maxlength="35">
+                            <button type="button" id="save-category-button">Add category</button>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="form-step">
+                            <span class="step-number">03</span>
+                            <div>
+                                <h3>Add document details</h3>
+                                <p>Give students a clear title for this resource.</p>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="document-title">DOCUMENT TITLE</label>
+                            <input id="document-title" placeholder="Example: Unit 1 — Introduction to Programming">
+                        </div>
+
+                        <div class="field">
+                            <label for="document-description">DESCRIPTION (OPTIONAL)</label>
+                            <textarea id="document-description" rows="3"
+                                placeholder="Add a short explanation for students..."></textarea>
+                        </div>
+
+                        <label class="drop-zone" id="drop-zone" for="document-file">
+                            <input type="file" id="document-file"
+                                   accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.webp">
+
+                            <span class="drop-icon"><i data-lucide="cloud-upload"></i></span>
+                            <strong>Drag and drop your file here</strong>
+                            <span>or <em>browse files</em></span>
+                            <small id="selected-file-name">PDF, Word, PowerPoint, Excel, images and text files</small>
+                        </label>
+
+                        <button class="button button-primary full-button" id="upload-document-button">
+                            <i data-lucide="upload-cloud"></i> Upload document
+                        </button>
+
+                        <div class="form-feedback" id="upload-feedback" role="status"></div>
+                    </div>
+
+
+                    <!-- Upload guidance -->
+                    <aside class="panel upload-guide">
+                        <div class="guide-icon"><i data-lucide="info"></i></div>
+                        <h3>Before you upload</h3>
+                        <ul>
+                            <li>Double-check the destination class.</li>
+                            <li>Choose the category students will look under.</li>
+                            <li>Use a clear, descriptive document title.</li>
+                            <li>Only upload material you are authorized to share.</li>
+                        </ul>
+
+                        <div class="guide-note">
+                            <i data-lucide="shield-check"></i>
+                            <span>Access to uploaded material should be controlled by class permissions.</span>
+                        </div>
+                    </aside>
+
+                </div>
+            </section>
+
+
+            <!-- DISCUSSIONS PAGE -->
+            <section class="page-section" id="page-discussions">
+
+                <div class="section-intro">
+                    <span class="eyebrow">STUDENT INTERACTION</span>
+                    <h2>Discussions & questions</h2>
+                    <p>Read questions and comments from students across your classes.</p>
+                </div>
+
+                <div class="discussion-layout">
+
+                    <div class="panel discussion-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Student conversations</h3>
+                                <p>Questions and comments from your classes</p>
+                            </div>
+
+                            <select class="small-select" id="discussion-filter">
+                                <option value="all">All classes</option>
+                            </select>
+                        </div>
+
+                        <div class="thread-list" id="thread-list"></div>
+                    </div>
+
+                    <div class="panel reply-panel" id="reply-panel">
+                        <div class="empty-reply">
+                            <i data-lucide="message-square"></i>
+                            <strong>Select a conversation</strong>
+                            <span>Choose a student question to read and reply.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ANNOUNCEMENTS PAGE -->
+            <section class="page-section" id="page-announcements">
+
+                <div class="section-intro">
+                    <span class="eyebrow">CLASS COMMUNICATION</span>
+                    <h2>Announcements</h2>
+                    <p>Share important updates with the right class.</p>
+                </div>
+
+                <div class="announcement-layout">
+
+                    <div class="panel announcement-form">
+                        <div class="form-step">
+                            <span class="step-number">01</span>
+                            <div>
+                                <h3>Choose destination class</h3>
+                                <p>Who should receive this announcement?</p>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="announcement-class">CLASS</label>
+                            <select id="announcement-class"></select>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="form-step">
+                            <span class="step-number">02</span>
+                            <div>
+                                <h3>Write announcement</h3>
+                                <p>Keep it clear and useful for students.</p>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="announcement-title">ANNOUNCEMENT TITLE</label>
+                            <input id="announcement-title" placeholder="Example: Extra class tomorrow">
+                        </div>
+
+                        <div class="field">
+                            <label for="announcement-message">MESSAGE</label>
+                            <textarea id="announcement-message" rows="6"
+                                placeholder="Write the announcement here..."></textarea>
+                        </div>
+
+                        <button class="button button-primary full-button"
+                                id="publish-announcement-button">
+                            <i data-lucide="send"></i> Publish announcement
+                        </button>
+
+                        <div class="form-feedback" id="announcement-feedback" role="status"></div>
+                    </div>
+
+                    <div class="panel published-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Published announcements</h3>
+                                <p>Updates you've shared</p>
+                            </div>
+                        </div>
+
+                        <div id="published-announcements"></div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <footer class="page-footer">
+                <span>STUDYSPACE</span>
+                <span>FACULTY WORKSPACE</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+
+<!-- Edit profile modal -->
+<div class="modal-backdrop" id="profile-modal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <span class="eyebrow">ACCOUNT SETTINGS</span>
+                <h2>Edit profile</h2>
+            </div>
+            <button class="icon-button" data-close-modal aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="profile-edit-photo">
+            <img id="modal-avatar" alt="Profile photo" hidden>
+            <span id="modal-avatar-fallback">T</span>
+            <label for="profile-photo-input" class="photo-edit-button">
+                <i data-lucide="camera"></i> Change photo
+            </label>
+            <input type="file" id="profile-photo-input" accept="image/*" hidden>
+        </div>
+
+        <div class="field">
+            <label for="profile-name-input">FULL NAME</label>
+            <input id="profile-name-input" value="Teacher">
+        </div>
+
+        <div class="field">
+            <label for="profile-email-input">EMAIL ADDRESS</label>
+            <input id="profile-email-input" type="email" placeholder="teacher@example.com">
+        </div>
+
+        <button class="button button-primary full-button" id="save-profile-button">
+            Save changes
+        </button>
+        <div class="form-feedback" id="profile-feedback"></div>
+    </div>
+</div>
+
+
+<!-- Theme selection modal -->
+<div class="modal-backdrop" id="theme-modal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <span class="eyebrow">PERSONALIZE WORKSPACE</span>
+                <h2>Choose your theme</h2>
+            </div>
+            <button class="icon-button" data-close-modal aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="theme-options">
+            <button class="theme-option selected" data-theme-choice="light">
+                <span class="theme-preview light-preview"></span>
+                <strong>Light theme</strong>
+                <small>Clean, bright and comfortable</small>
+            </button>
+
+            <button class="theme-option" data-theme-choice="dark">
+                <span class="theme-preview dark-preview"></span>
+                <strong>Dark theme</strong>
+                <small>Low-light, focused workspace</small>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- Support modal -->
+<div class="modal-backdrop" id="support-modal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <span class="eyebrow">WE'RE HERE TO HELP</span>
+                <h2>Faculty support</h2>
+            </div>
+            <button class="icon-button" data-close-modal aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <p class="support-copy">
+            Need help with class access, uploading resources or student discussions?
+            Contact your StudySpace administrator.
+        </p>
+        <div class="guide-note">
+            <i data-lucide="mail"></i>
+            <span>Connect your official support email here when the backend is ready.</span>
+        </div>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

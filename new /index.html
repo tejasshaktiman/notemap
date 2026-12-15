@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b10">
+
+    <title>StudySpace — Access Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body data-role="student">
+
+    <!-- Background atmosphere -->
+    <div class="background-effects">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <main class="login-layout">
+
+        <!-- LEFT: Brand and introduction -->
+        <section class="brand-panel">
+
+            <a href="../homepage/index.html" class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="layers"></i>
+                </div>
+
+                <span>studyspace<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="brand-content">
+
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    YOUR CAMPUS, CONNECTED
+                </div>
+
+                <h1 id="hero-title">
+                    A better space<br>
+                    to <span>learn and grow.</span>
+                </h1>
+
+                <p id="hero-description">
+                    Everything happening in your academic life,
+                    brought together in one place.
+                </p>
+
+                <div class="feature-list" id="feature-list">
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i data-lucide="book-open"></i>
+                        </div>
+                        <span>Your learning resources</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <span>Your campus community</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i data-lucide="layout-dashboard"></i>
+                        </div>
+                        <span>Your academic workspace</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                <span>MADE FOR CAMPUS LIFE</span>
+                <span>© <span id="current-year"></span> STUDYSPACE</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT: Authentication -->
+        <section class="auth-panel">
+
+            <div class="auth-container">
+
+                <!-- Role selection -->
+                <div class="role-section" id="role-section">
+
+                    <div class="mobile-brand">
+                        <div class="brand-icon">
+                            <i data-lucide="layers"></i>
+                        </div>
+                        <span>studyspace<span class="brand-dot">.</span></span>
+                    </div>
+
+                    <div class="section-label">WELCOME BACK</div>
+
+                    <h2>Choose your space.</h2>
+
+                    <p class="section-description">
+                        Select how you want to access StudySpace.
+                    </p>
+
+                    <div class="role-options">
+
+                        <!-- Student role -->
+                        <button class="role-card selected"
+                                type="button"
+                                data-role="student">
+
+                            <div class="role-card-top">
+                                <div class="role-icon student-icon">
+                                    <i data-lucide="graduation-cap"></i>
+                                </div>
+
+                                <span class="role-arrow">
+                                    <i data-lucide="arrow-up-right"></i>
+                                </span>
+                            </div>
+
+                            <div class="role-card-info">
+                                <h3>I'm a student</h3>
+                                <p>Access classes, notes and campus life.</p>
+                            </div>
+
+                            <span class="role-indicator"></span>
+
+                        </button>
+
+
+                        <!-- Teacher role -->
+                        <button class="role-card"
+                                type="button"
+                                data-role="teacher">
+
+                            <div class="role-card-top">
+                                <div class="role-icon teacher-icon">
+                                    <i data-lucide="presentation"></i>
+                                </div>
+
+                                <span class="role-arrow">
+                                    <i data-lucide="arrow-up-right"></i>
+                                </span>
+                            </div>
+
+                            <div class="role-card-info">
+                                <h3>I'm a teacher</h3>
+                                <p>Manage classes and academic resources.</p>
+                            </div>
+
+                            <span class="role-indicator"></span>
+
+                        </button>
+
+                    </div>
+
+                    <button class="continue-button" id="continue-button">
+                        Continue
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                    <p class="security-note">
+                        <i data-lucide="shield-check"></i>
+                        Secure access to your campus workspace
+                    </p>
+
+                </div>
+
+
+                <!-- Login form -->
+                <div class="form-section" id="form-section">
+
+                    <button class="back-button" id="back-button" type="button">
+                        <i data-lucide="arrow-left"></i>
+                        <span>Change account type</span>
+                    </button>
+
+                    <div class="form-heading">
+
+                        <div class="form-role-icon" id="form-role-icon">
+                            <i data-lucide="graduation-cap"></i>
+                        </div>
+
+                        <div class="section-label" id="form-eyebrow">
+                            STUDENT ACCESS
+                        </div>
+
+                        <h2 id="form-title">Welcome back.</h2>
+
+                        <p id="form-description">
+                            Enter your details to access your learning space.
+                        </p>
+
+                    </div>
+
+
+                    <form id="login-form" autocomplete="on" novalidate>
+
+                        <!-- Student CRN / Teacher ID -->
+                        <div class="form-group">
+
+                            <label for="identity" id="identity-label">
+                                CAMPUS REGISTRATION NUMBER
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i data-lucide="user-round"></i>
+
+                                <input
+                                    type="text"
+                                    id="identity"
+                                    name="identity"
+                                    placeholder="Enter your CRN"
+                                    autocomplete="username"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <!-- Class code -->
+                        <div class="form-group">
+
+                            <label for="class-code">CLASS ACCESS CODE</label>
+
+                            <div class="input-wrapper">
+                                <i data-lucide="key-round"></i>
+
+                                <input
+                                    type="text"
+                                    id="class-code"
+                                    name="classCode"
+                                    placeholder="Enter your class code"
+                                    autocomplete="off"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <!-- Password -->
+                        <div class="form-group">
+
+                            <div class="label-row">
+                                <label for="password">PASSWORD</label>
+
+                                <button type="button"
+                                        class="forgot-button"
+                                        id="forgot-button">
+                                    Forgot password?
+                                </button>
+                            </div>
+
+                            <div class="input-wrapper">
+                                <i data-lucide="lock"></i>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        id="password-toggle"
+                                        aria-label="Show password">
+                                    <i data-lucide="eye"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Error / success message -->
+                        <div class="form-message"
+                             id="form-message"
+                             role="status"
+                             aria-live="polite"></div>
+
+
+                        <button type="submit"
+                                class="login-button"
+                                id="login-button">
+
+                            <span id="login-button-text">Enter StudySpace</span>
+                            <i data-lucide="arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+
+                    <div class="form-bottom">
+                        <i data-lucide="shield-check"></i>
+                        Your account information stays protected.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

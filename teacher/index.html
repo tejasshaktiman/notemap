@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Space — StudySpace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="#" class="brand">
+            <span class="brand-icon"><i data-lucide="layers"></i></span>
+            studyspace<span class="dot">.</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-item active">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </a>
+
+            <a href="#upload-section" class="nav-item">
+                <i data-lucide="upload-cloud"></i>
+                Upload resources
+            </a>
+
+            <a href="#classes-section" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                My classes
+            </a>
+
+            <a href="#recent-section" class="nav-item">
+                <i data-lucide="files"></i>
+                Uploaded files
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="teacher-profile">
+                <div class="avatar">T</div>
+                <div>
+                    <strong id="teacher-name">Teacher</strong>
+                    <span>Faculty account</span>
+                </div>
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / <span>Overview</span></div>
+                <h1>Teacher workspace</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-indicator"></span>
+                <span>Faculty portal</span>
+                <div class="top-avatar">T</div>
+            </div>
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">YOUR ACADEMIC CONTROL CENTRE</span>
+                <h2>Good day, <span id="welcome-name">Teacher</span>.</h2>
+                <p>Manage your classes, organize resources and keep students updated.</p>
+            </div>
+
+            <div class="welcome-icon">
+                <i data-lucide="book-open-check"></i>
+            </div>
+        </section>
+
+
+        <!-- OVERVIEW CARDS -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon"><i data-lucide="school"></i></div>
+                <span>MY CLASSES</span>
+                <strong id="class-count">1</strong>
+                <small>Classes you manage</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon"><i data-lucide="files"></i></div>
+                <span>UPLOADED RESOURCES</span>
+                <strong id="file-count">0</strong>
+                <small>Academic materials</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon"><i data-lucide="users"></i></div>
+                <span>CLASS SECTIONS</span>
+                <strong id="section-count">1</strong>
+                <small>Available sections</small>
+            </article>
+        </section>
+
+
+        <!-- UPLOAD SECTION -->
+        <section class="content-section" id="upload-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">RESOURCE MANAGEMENT</span>
+                    <h2>Upload a resource</h2>
+                    <p>Choose the class and decide where your material belongs.</p>
+                </div>
+            </div>
+
+
+            <div class="workspace-card">
+
+                <!-- STEP 1: SELECT CLASS -->
+                <div class="step-heading">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h3>Select destination class</h3>
+                        <p>Find the class you want to upload resources to.</p>
+                    </div>
+                </div>
+
+                <div class="class-search">
+                    <i data-lucide="search"></i>
+                    <input
+                        type="search"
+                        id="class-search"
+                        placeholder="Search by class name or class code..."
+                    >
+                    <span class="search-shortcut">SEARCH</span>
+                </div>
+
+                <div class="search-results" id="search-results"></div>
+
+
+                <div class="selected-class" id="selected-class">
+                    <div class="selected-class-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+
+                    <div class="selected-class-info">
+                        <span>SELECTED DESTINATION</span>
+                        <strong id="selected-class-name">B.Tech · CSE AI/ML · Section C · Year 1</strong>
+                        <small id="selected-class-code">C AI/ML 2630</small>
+                    </div>
+
+                    <button type="button" id="change-class">Change</button>
+                </div>
+
+
+                <div class="divider-text"><span>OR CREATE A CLASS</span></div>
+
+                <button type="button" class="create-class-button" id="create-class-button">
+                    <i data-lucide="plus"></i>
+                    Create or add a new class
+                </button>
+
+
+                <!-- CLASS CREATION -->
+                <div class="class-builder" id="class-builder">
+
+                    <div class="builder-heading">
+                        <h3>Create a class</h3>
+                        <button type="button" id="close-builder" class="icon-button">
+                            <i data-lucide="x"></i>
+                        </button>
+                    </div>
+
+                    <div class="field-grid">
+
+                        <div class="field">
+                            <label for="course">COURSE</label>
+                            <select id="course">
+                                <option value="">Select course</option>
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="M.Tech">M.Tech</option>
+                                <option value="BCA">BCA</option>
+                                <option value="MCA">MCA</option>
+                                <option value="B.Sc">B.Sc</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="branch">BRANCH / DEPARTMENT</label>
+                            <select id="branch">
+                                <option value="">Select branch</option>
+                                <option value="CSE AI/ML">CSE AI/ML</option>
+                                <option value="CSE">Computer Science</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="ECE">Electronics</option>
+                                <option value="ME">Mechanical</option>
+                                <option value="CE">Civil</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="section">SECTION</label>
+                            <select id="section">
+                                <option value="">Select section</option>
+                                <option>A</option>
+                                <option>B</option>
+                                <option>C</option>
+                                <option>D</option>
+                                <option>E</option>
+                                <option>F</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="year">ACADEMIC YEAR</label>
+                            <select id="year">
+                                <option value="">Select year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="field class-code-field">
+                        <label for="new-class-code">CLASS ACCESS CODE</label>
+                        <input
+                            type="text"
+                            id="new-class-code"
+                            placeholder="Example: C AI/ML 2630"
+                        >
+                        <small>This is the code students use to identify their class.</small>
+                    </div>
+
+                    <button type="button" class="primary-button" id="save-class">
+                        Create class <i data-lucide="arrow-right"></i>
+                    </button>
+
+                    <p class="message" id="class-message"></p>
+
+                </div>
+
+
+                <div class="section-divider"></div>
+
+
+                <!-- STEP 2: DOCUMENT TYPE -->
+                <div class="step-heading">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h3>Choose resource type</h3>
+                        <p>What kind of academic material are you uploading?</p>
+                    </div>
+                </div>
+
+                <div class="document-types" id="document-types">
+
+                    <button type="button" class="type-card selected" data-type="Notes">
+                        <i data-lucide="notebook-pen"></i>
+                        <span>Notes</span>
+                    </button>
+
+                    <button type="button" class="type-card" data-type="Assignment">
+                        <i data-lucide="clipboard-list"></i>
+                        <span>Assignment</span>
+                    </button>
+
+                    <button type="button" class="type-card" data-type="Model Paper">
+                        <i data-lucide="file-check"></i>
+                        <span>Model Paper</span>
+                    </button>
+
+                    <button type="button" class="type-card" data-type="PYQ">
+                        <i data-lucide="history"></i>
+                        <span>PYQ</span>
+                    </button>
+
+                    <button type="button" class="type-card custom-type" id="add-custom-type">
+                        <i data-lucide="plus"></i>
+                        <span>Add custom</span>
+                    </button>
+
+                </div>
+
+                <div class="custom-type-builder" id="custom-type-builder">
+                    <input
+                        type="text"
+                        id="custom-type-name"
+                        placeholder="Enter document type..."
+                        maxlength="35"
+                    >
+                    <button type="button" id="save-custom-type">Add</button>
+                </div>
+
+
+                <div class="section-divider"></div>
+
+
+                <!-- STEP 3: FILE DETAILS -->
+                <div class="step-heading">
+                    <span class="step-number">03</span>
+                    <div>
+                        <h3>Add your file</h3>
+                        <p>Upload the material and give it a recognizable title.</p>
+                    </div>
+                </div>
+
+                <div class="field file-title-field">
+                    <label for="file-title">RESOURCE TITLE</label>
+                    <input
+                        type="text"
+                        id="file-title"
+                        placeholder="Example: Unit 1 — Introduction to Programming"
+                    >
+                </div>
+
+                <label class="upload-area" for="file-input" id="upload-area">
+                    <input type="file" id="file-input" accept=".pdf,.doc,.docx,.ppt,.pptx">
+
+                    <div class="upload-icon">
+                        <i data-lucide="cloud-upload"></i>
+                    </div>
+
+                    <strong>Drop your file here or <span>browse</span></strong>
+                    <p>PDF, DOC, DOCX, PPT or PPTX</p>
+                    <small id="file-name">Maximum file size will be set by the server.</small>
+                </label>
+
+                <div class="upload-footer">
+                    <div class="upload-destination">
+                        <i data-lucide="folder"></i>
+                        <span>Uploading to: <strong id="destination-preview">C AI/ML 2630</strong></span>
+                    </div>
+
+                    <button type="button" class="primary-button upload-button" id="upload-button">
+                        Upload resource
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+                </div>
+
+                <p class="message" id="upload-message"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLASSES -->
+        <section class="content-section" id="classes-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR TEACHING SPACE</span>
+                    <h2>My classes</h2>
+                    <p>Classes you have access to manage.</p>
+                </div>
+            </div>
+
+            <div class="class-list" id="class-list"></div>
+        </section>
+
+
+        <!-- RECENT FILES -->
+        <section class="content-section" id="recent-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ACTIVITY</span>
+                    <h2>Recently uploaded</h2>
+                    <p>Your latest academic resources.</p>
+                </div>
+            </div>
+
+            <div class="recent-list" id="recent-list">
+                <div class="empty-state">
+                    <i data-lucide="files"></i>
+                    <strong>No uploads yet</strong>
+                    <span>Your uploaded resources will appear here.</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            STUDYSPACE <span>·</span> FACULTY WORKSPACE
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

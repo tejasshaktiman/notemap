@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic page settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Study Space</title>
+
+    <!-- Connect the CSS file: controls the website's design -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load Lucide icon library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- MAIN DASHBOARD: All dashboard sections are inside this container -->
+    <main class="dashboard">
+
+        <!-- HEADER: Controls the logo, website name and student profile -->
+        <header class="topbar">
+
+            <!-- BRAND: Contains the website logo and name -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h2>NoteMap</h2>
+                    <p>YOUR PERSONAL CLASSROOM</p>
+                </div>
+            </div>
+
+            <!-- PROFILE: Displays the student label and avatar -->
+            <div class="user-profile">
+                <span>STUDENT</span>
+                <div class="avatar">S</div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME: Controls the greeting and dashboard description -->
+        <section class="welcome-section">
+
+            <p class="welcome-label">YOUR DASHBOARD</p>
+
+            <!-- JavaScript can replace Student with the logged-in user's name -->
+            <h1>Welcome back, Student.</h1>
+
+            <p>
+                Everything you need to study, organised in one place.
+            </p>
+
+        </section>
+
+
+        <!-- OVERALL UPDATES: Shows updates across all subjects -->
+        <section class="updates-section">
+
+            <!-- Section heading and description -->
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Updates across all your subjects.</p>
+                </div>
+            </div>
+
+            <!-- UPDATES GRID: Controls the arrangement of the four update cards -->
+            <div class="updates-grid">
+
+                <!-- NOTES CARD: Displays overall notes updates -->
+                <article class="update-card">
+                    <div class="update-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+
+                    <div>
+                        <h3>Notes</h3>
+                        <p class="status">No new updates</p>
+                    </div>
+                </article>
+
+
+                <!-- ASSIGNMENTS CARD: Displays assignment updates -->
+                <article class="update-card">
+                    <div class="update-icon">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+
+                    <div>
+                        <h3>Assignments</h3>
+                        <p class="status">No new updates</p>
+                    </div>
+                </article>
+
+
+                <!-- QUESTION BANK CARD: Displays question bank updates -->
+                <article class="update-card">
+                    <div class="update-icon">
+                        <i data-lucide="files"></i>
+                    </div>
+
+                    <div>
+                        <h3>Question Bank</h3>
+                        <p class="status">No new updates</p>
+                    </div>
+                </article>
+
+
+                <!-- ANNOUNCEMENTS CARD: Displays general announcements -->
+                <article class="update-card">
+                    <div class="update-icon">
+                        <i data-lucide="bell"></i>
+                    </div>
+
+                    <div>
+                        <h3>Announcements</h3>
+                        <p class="status">No new updates</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECTS: Contains all available subject cards -->
+        <section class="subjects-section">
+
+            <!-- SUBJECT HEADING: Displays the section title and subject count -->
+            <div class="section-heading">
+                <div>
+                    <h2>Your Subjects</h2>
+                    <p>Select a subject to explore its materials.</p>
+                </div>
+
+                <span class="subject-count">06 SUBJECTS</span>
+            </div>
+
+<!-- SUBJECT SEARCH: Allows students to find subjects by name or code -->
+<div class="subject-search">
+    <i data-lucide="search"></i>
+
+    <input
+        type="search"
+        id="subjectSearch"
+        placeholder="Search subjects or subject codes..."
+        aria-label="Search subjects"
+        autocomplete="off"
+    />
+
+    <span class="search-shortcut">SEARCH</span>
+</div>
+
+<!-- Displayed when no subject matches the search -->
+<p class="no-results" id="noResults" hidden>
+    No subjects found. Try another name or code.
+</p>
+            <!-- SUBJECT GRID: Controls the arrangement of all six subject cards -->
+            <div class="subjects-grid">
+
+                <!-- SUBJECT 1: Mathematics -->
+                <details class="subject-card">
+                    <!-- SUMMARY: The clickable heading of the expandable card -->
+                    <summary>
+                        <div class="subject-number">01</div>
+
+                        <!-- SUBJECT INFO: Displays subject name and code -->
+                        <div class="subject-info">
+                            <h3>Mathematics</h3>
+                            <p>BAS103</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right"></i>
+                    </summary>
+
+                    <!-- SUBJECT CONTENT: Appears when the subject card is opened -->
+                    <div class="subject-content">
+                        <h4>Study Materials</h4>
+                        <p>Notes — No new updates</p>
+                        <p>Assignments — No new updates</p>
+                        <p>Question Bank — No new updates</p>
+                        <p>Announcements — No new updates</p>
+                    </div>
+                </details>
+
+
+                <!-- SUBJECT 2: Programming -->
+                <details class="subject-card">
+                    <summary>
+                        <div class="subject-number">02</div>
+
+                        <div class="subject-info">
+                            <h3>Programming</h3>
+                            <p>ACS101</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right"></i>
+                    </summary>
+
+                    <div class="subject-content">
+                        <h4>Study Materials</h4>
+                        <p>Notes — No new updates</p>
+                        <p>Assignments — No new updates</p>
+                        <p>Question Bank — No new updates</p>
+                        <p>Announcements — No new updates</p>
+                    </div>
+                </details>
+
+
+                <!-- SUBJECT 3: Electrical Engineering -->
+                <details class="subject-card">
+                    <summary>
+                        <div class="subject-number">03</div>
+
+                        <div class="subject-info">
+                            <h3>Electrical Engineering</h3>
+                            <p>AEE101</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right"></i>
+                    </summary>
+
+                    <div class="subject-content">
+                        <h4>Study Materials</h4>
+                        <p>Notes — No new updates</p>
+                        <p>Assignments — No new updates</p>
+                        <p>Question Bank — No new updates</p>
+                        <p>Announcements — No new updates</p>
+                    </div>
+                </details>
+
+
+                <!-- SUBJECT 4: Chemistry -->
+                <details class="subject-card">
+                    <summary>
+                        <div class="subject-number">04</div>
+
+                        <div class="subject-info">
+                            <h3>Chemistry</h3>
+                            <p>BAS102</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right"></i>
+                    </summary>
+
+                    <div class="subject-content">
+                        <h4>Study Materials</h4>
+                        <p>Notes — No new updates</p>
+                        <p>Assignments — No new updates</p>
+                        <p>Question Bank — No new updates</p>
+                        <p>Announcements — No new updates</p>
+                    </div>
+                </details>
+
+
+                <!-- SUBJECT 5: Placeholder — rename when decided -->
+                <details class="subject-card">
+                    <summary>
+                        <div class="subject-number">05</div>
+
+                        <div class="subject-info">
+                            <h3>Subject Five</h3>
+                            <p>ADD SUBJECT CODE</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right"></i>
+                    </summary>
+
+                    <div class="subject-content">
+                        <h4>Study Materials</h4>
+                        <p>Notes — No new updates</p>
+                        <p>Assignments — No new updates</p>
+                        <p>Question Bank — No new updates</p>
+                        <p>Announcements — No new updates</p>
+                    </div>
+                </details>
+
+
+                <!-- SUBJECT 6: Placeholder — rename when decided -->
+                <details class="subject-card">
+                    <summary>
+                        <div class="subject-number">06</div>
+
+                        <div class="subject-info">
+                            <h3>Subject Six</h3>
+                            <p>ADD SUBJECT CODE</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right"></i>
+                    </summary>
+
+                    <div class="subject-content">
+                        <h4>Study Materials</h4>
+                        <p>Notes — No new updates</p>
+                        <p>Assignments — No new updates</p>
+                        <p>Question Bank — No new updates</p>
+                        <p>Announcements — No new updates</p>
+                    </div>
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER: Controls the tagline at the bottom of the dashboard -->
+        <footer>
+            <p>MY STUDY SPACE · YOUR LEARNING, YOUR WAY.</p>
+        </footer>
+
+    </main>
+
+
+    <!-- Connect JavaScript: handles dashboard behaviour and interactions -->
+    <script src="script.js"></script>
+
+    <!-- Convert data-lucide attributes into visible SVG icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
