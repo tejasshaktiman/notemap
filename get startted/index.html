@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace — Your Space to Grow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app" id="app">
+
+        <!-- =================================
+             STAGE 1: GETTING STARTED
+        ================================== -->
+        <section class="stage welcome-stage active" id="welcomeStage">
+
+            <nav class="topbar">
+                <a class="brand" href="#">
+                    <span class="brand-mark">S</span>
+                    <span>StudySpace</span>
+                </a>
+                <span class="top-label">YOUR ACADEMIC SPACE</span>
+            </nav>
+
+            <div class="welcome-layout">
+
+                <!-- Playful characters on the left -->
+                <div class="characters-area" id="charactersArea">
+
+                    <div class="character character-blue">
+                        <div class="eyes">
+                            <span class="eye"><i></i></span>
+                            <span class="eye"><i></i></span>
+                        </div>
+                    </div>
+
+                    <div class="character character-black">
+                        <div class="eyes">
+                            <span class="eye"><i></i></span>
+                            <span class="eye"><i></i></span>
+                        </div>
+                    </div>
+
+                    <div class="character character-yellow">
+                        <div class="eyes">
+                            <span class="eye"><i></i></span>
+                        </div>
+                        <span class="mouth"></span>
+                    </div>
+
+                    <div class="character character-orange">
+                        <div class="eyes">
+                            <span class="eye"><i></i></span>
+                            <span class="eye"><i></i></span>
+                        </div>
+                        <span class="mouth"></span>
+                    </div>
+
+                </div>
+
+                <!-- Welcome text -->
+                <div class="welcome-content">
+                    <span class="eyebrow">
+                        <span class="status-dot"></span>
+                        A BETTER WAY TO STUDY
+                    </span>
+
+                    <h1>
+                        Your ideas.<br>
+                        Your people.<br>
+                        <span>Your space.</span>
+                    </h1>
+
+                    <p>
+                        Everything your academic life needs,
+                        brought together in one place.
+                    </p>
+
+                    <button class="primary-button" id="getStartedButton">
+                        Get Started
+                        <span>↗</span>
+                    </button>
+
+                    <div class="welcome-footer">
+                        <span>LEARN</span>
+                        <span class="footer-dot">·</span>
+                        <span>SHARE</span>
+                        <span class="footer-dot">·</span>
+                        <span>GROW</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="page-footer">
+                <span>© <span id="year"></span> StudySpace</span>
+                <span>MADE FOR THE CURIOUS.</span>
+            </footer>
+        </section>
+
+
+        <!-- =================================
+             STAGE 2: CREATE ACCOUNT
+        ================================== -->
+        <section class="stage signup-stage" id="signupStage">
+
+            <nav class="topbar">
+                <a class="brand" href="#">
+                    <span class="brand-mark">S</span>
+                    <span>StudySpace</span>
+                </a>
+
+                <button class="back-button" id="backButton">
+                    ← Back
+                </button>
+            </nav>
+
+            <div class="signup-layout">
+
+                <!-- Characters remain visible -->
+                <div class="signup-character-side">
+                    <div class="signup-message">
+                        <span class="eyebrow">LET'S GET YOU STARTED</span>
+                        <h2>A space that<br>grows with you.</h2>
+                        <p>Your classes, resources and conversations.
+                           All connected.</p>
+                    </div>
+
+                    <div class="signup-character-preview">
+                        <span class="mini-orbit orbit-one"></span>
+                        <span class="mini-orbit orbit-two"></span>
+                        <span class="mini-spark">✦</span>
+                    </div>
+                </div>
+
+                <!-- Account form -->
+                <div class="form-panel">
+
+                    <div class="form-heading">
+                        <span class="form-step">CREATE ACCOUNT / 01</span>
+                        <h1>Let's get started.</h1>
+                        <p>Create your StudySpace account.</p>
+                    </div>
+
+                    <!-- Select account role -->
+                    <div class="role-switch">
+                        <button type="button" class="role-option selected"
+                                data-role="student">Student</button>
+                        <button type="button" class="role-option"
+                                data-role="teacher">Teacher</button>
+                    </div>
+
+                    <form id="signupForm">
+
+                        <div class="field-grid">
+
+                            <label class="field">
+                                <span id="identityLabel">CRN</span>
+                                <input type="text" id="crn"
+                                       placeholder="Enter your CRN"
+                                       autocomplete="off" required>
+                            </label>
+
+                            <label class="field">
+                                <span>Class Code</span>
+                                <input type="text" id="classCode"
+                                       placeholder="e.g. C AI/ML 2630"
+                                       autocomplete="off" required>
+                            </label>
+
+                        </div>
+
+                        <label class="field">
+                            <span>Email Address</span>
+                            <input type="email" id="email"
+                                   placeholder="you@example.com"
+                                   autocomplete="email" required>
+                        </label>
+
+                        <label class="field password-field">
+                            <span>Password</span>
+                            <div class="password-wrap">
+                                <input type="password" id="password"
+                                       placeholder="Create a password"
+                                       autocomplete="new-password"
+                                       minlength="8" required>
+                                <button type="button" class="password-toggle"
+                                        data-target="password">Show</button>
+                            </div>
+                        </label>
+
+                        <label class="field password-field">
+                            <span>Confirm Password</span>
+                            <div class="password-wrap">
+                                <input type="password" id="confirmPassword"
+                                       placeholder="Enter password again"
+                                       autocomplete="new-password"
+                                       minlength="8" required>
+                                <button type="button" class="password-toggle"
+                                        data-target="confirmPassword">Show</button>
+                            </div>
+                        </label>
+
+                        <p class="form-error" id="formError" role="alert"></p>
+
+                        <button type="submit" class="primary-button create-button">
+                            Create Account
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <p class="form-note">
+                        By continuing, you agree to use StudySpace responsibly.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================
+             STAGE 3: FULL-SCREEN ANIMATION
+             This is part of the SAME webpage.
+        ================================== -->
+        <section class="stage loading-stage" id="loadingStage">
+
+            <div class="loading-grid"></div>
+            <div class="loading-glow"></div>
+
+            <canvas id="logoCanvas"></canvas>
+
+            <div class="loading-brand" id="loadingBrand">
+                <h1>Study<span>Space</span></h1>
+                <p>LEARN · SHARE · GROW</p>
+            </div>
+
+            <div class="loading-bottom" id="loadingBottom">
+                <div class="loading-progress">
+                    <span id="progressBar"></span>
+                </div>
+                <p id="loadingMessage">A LITTLE SPARK. A NEW BEGINNING.</p>
+            </div>
+
+            <button class="enter-button" id="enterButton">
+                Enter your space <span>→</span>
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
